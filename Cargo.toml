@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = ["crates/district-core", "src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/NathanDSanta/District"
+
+[profile.release]
+# Small, fast binary; the app runs next to games all day.
+lto = true
+codegen-units = 1
+strip = true

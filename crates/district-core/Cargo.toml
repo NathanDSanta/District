@@ -1,0 +1,20 @@
+[package]
+name = "district-core"
+description = "Discord side of District: the bot connection and what it tells the house."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["sync", "time", "macros", "rt"] }
+twilight-gateway = { version = "0.18", default-features = false, features = ["rustls-platform-verifier", "zstd"] }
+twilight-model = "0.18"
+tracing = "0.1"
+# The TLS library needs one crypto backend; ring builds everywhere without extra tools.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+[dev-dependencies]
+tempfile = "3"
